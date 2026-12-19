@@ -71,7 +71,7 @@ install.packages("reticulate")
 
 ### 3.3 Configure rpy2 Environment Variables
 ```
-export R_HOME=/usr/lib/R  # Adjust according to your R installation path
+export R_HOME= # Adjust according to your R installation path
 export LD_LIBRARY_PATH=$R_HOME/lib:$LD_LIBRARY_PATH
 ```
 
@@ -84,14 +84,12 @@ conda activate graphst_env
 
 # Or using venv
 python -m venv graphst_env
-source graphst_env/bin/activate
+source 
 ```
 
 ### 4.2 Install PyTorch
 Choose the appropriate command based on your CUDA version:
 ```
-# For CUDA 11.3
-pip install torch==1.12.0+cu113 torchvision==0.13.0+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
 
 # For CUDA 11.6
 pip install torch==1.12.0+cu116 torchvision==0.13.0+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
@@ -115,50 +113,14 @@ python -c "import rpy2; print('rpy2 version:', rpy2.__version__)"
 ```
 
 ## 5. Data Preparation
-### 5.1 Directory Structure
-Ensure the following directory structure exists:
-```
-GraphST_change2/
-├── Data/
-│   └── MVC/
-│       ├── STARmap_20180505_BY3_1k.h5ad
-│       └── spatial/
-│           ├── scalefactors_json.json
-│           └── tissue_hires_image.png
-├── figures/
-│   └── MVC/
-└── LowGeneRobust_MVC.ipynb
-```
-
-### 5.2 Data File Requirements
 - MVC .h5ad (e.g. STARmap_20180505_BY3_1k.h5ad): Must contain standard AnnData structure
 - Spatial data files: Spatial coordinate information in the `spatial/` directory
 
 ## 6. Running Preparation
-### 6.1 Modify Configuration Paths
-Before running, modify the following paths in LowGeneRobust_MVC.ipynb:
-```
-# Modify the base_path to your actual MVC data directory
-base_path = '/home/rlzhang/SpatialRefer/0Mine/GraphST_change2/Data'
-
-# Modify the save_path for output figures
-save_path = "/home/rlzhang/SpatialRefer/0Mine/GraphST_change2/figures/MVC/spAttClu_MVC.png"
-```
-
-### 6.2 Device Selection
 Adjust device settings based on your hardware configuration:
 ```
 # If you have multiple GPUs, you can select different devices
 device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')  # Change to cuda:0, cuda:1, etc.
-```
-
-### 6.3 Environment Variables Setup
-```
-# Set Python path (if GraphST is a local module)
-export PYTHONPATH=$PYTHONPATH:/path/to/GraphST_change2
-
-# Set OMP thread number (optional)
-export OMP_NUM_THREADS=4
 ```
 
 ## 7. Troubleshooting
@@ -193,34 +155,6 @@ conda install -c conda-forge rpy2
 ```
 
 ## 8. Running Commands
-### 8.1 Run in Jupyter Notebook
 ```
 jupyter notebook LowGeneRobust_MVC.ipynb
-```
-
-### 8.2 Run as Python Script
-```
-jupyter nbconvert --to python LowGeneRobust_MVC.ipynb
-python LowGeneRobust_MVC.py
-```
-
-## 9. Performance Optimization Suggestions
-
-### 9.1 For GPUs with Small VRAM
-```
-# Adjust parameters during GraphST initialization
-model = GraphST(
-    adata,
-    device=device,
-    gamma=0.05,  # Reduce spatial loss weight
-    epochs=300,  # Reduce training epochs
-    dim_output=32,  # Reduce output dimension
-)
-```
-
-### 9.2 For Multi-CPU Cores
-```
-# Set before training
-import torch
-torch.set_num_threads(8)  # Set number of threads
 ```
