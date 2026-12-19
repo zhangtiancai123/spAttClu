@@ -108,26 +108,19 @@ class Encoder(Module):
         self.use_sparse_loss = True
         
     def compute_sparse_loss(self, emb, attention):
-        """
-        使用稀疏操作计算空间损失，避免创建全矩阵
-        """
+
         if not self.use_sparse_loss:
             return torch.tensor(0.0).to(emb.device)
         
-        # 获取邻接矩阵的非零元素索引
         indices = torch.nonzero(attention, as_tuple=False).t()
         if indices.size(1) == 0:
             return torch.tensor(0.0).to(emb.device)
         
         rows, cols = indices[0], indices[1]
-        
-        # 只计算非零位置的差异
         diff = emb[rows] - emb[cols]
         loss_per_edge = torch.sum(diff**2, dim=1)
         weighted_loss = attention[rows, cols] * loss_per_edge
-        
-        # 分批处理以进一步减少显存使用
-        batch_size = 1024  # 根据显存调整
+        batch_size = 1024  
         num_edges = rows.size(0)
         total_loss = 0.0
         
@@ -135,8 +128,7 @@ class Encoder(Module):
             end_idx = min(i + batch_size, num_edges)
             batch_rows = rows[i:end_idx]
             batch_cols = cols[i:end_idx]
-            
-            # 只计算当前批次的差异
+
             batch_diff = emb[batch_rows] - emb[batch_cols]
             batch_loss = torch.sum(batch_diff**2, dim=1)
             batch_weighted_loss = attention[batch_rows, batch_cols] * batch_loss
@@ -200,26 +192,21 @@ class Encoder_sparse(Module):
         self.use_sparse_loss = True
         
     def compute_sparse_loss(self, emb, attention):
-        """
-        使用稀疏操作计算空间损失，避免创建全矩阵
-        """
         if not self.use_sparse_loss:
             return torch.tensor(0.0).to(emb.device)
         
-        # 获取邻接矩阵的非零元素索引
+
         indices = torch.nonzero(attention, as_tuple=False).t()
         if indices.size(1) == 0:
             return torch.tensor(0.0).to(emb.device)
         
         rows, cols = indices[0], indices[1]
-        
-        # 只计算非零位置的差异
+ 
         diff = emb[rows] - emb[cols]
         loss_per_edge = torch.sum(diff**2, dim=1)
         weighted_loss = attention[rows, cols] * loss_per_edge
-        
-        # 分批处理以进一步减少显存使用
-        batch_size = 1024  # 根据显存调整
+
+        batch_size = 1024 
         num_edges = rows.size(0)
         total_loss = 0.0
         
@@ -227,8 +214,7 @@ class Encoder_sparse(Module):
             end_idx = min(i + batch_size, num_edges)
             batch_rows = rows[i:end_idx]
             batch_cols = cols[i:end_idx]
-            
-            # 只计算当前批次的差异
+
             batch_diff = emb[batch_rows] - emb[batch_cols]
             batch_loss = torch.sum(batch_diff**2, dim=1)
             batch_weighted_loss = attention[batch_rows, batch_cols] * batch_loss
