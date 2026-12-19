@@ -1,4 +1,4 @@
-# Environment Configuration for Running runDLPFC151507.ipynb
+# Environment Configuration for Running LowGeneRobust_MVC.ipynb (MVC dataset)
 
 ## 1. System Requirements
 ### 1.1 Basic Requirements
@@ -120,29 +120,29 @@ Ensure the following directory structure exists:
 ```
 GraphST_change2/
 ├── Data/
-│   └── 151507/
-│       ├── DLPFC_151507.h5ad
+│   └── MVC/
+│       ├── STARmap_20180505_BY3_1k.h5ad
 │       └── spatial/
 │           ├── scalefactors_json.json
 │           └── tissue_hires_image.png
 ├── figures/
-│   └── DLPFC/
-└── runDLPFC151507.ipynb
+│   └── MVC/
+└── LowGeneRobust_MVC.ipynb
 ```
 
 ### 5.2 Data File Requirements
-- DLPFC_151507.h5ad: Must contain standard AnnData structure
+- MVC .h5ad (e.g. STARmap_20180505_BY3_1k.h5ad): Must contain standard AnnData structure
 - Spatial data files: Spatial coordinate information in the `spatial/` directory
 
 ## 6. Running Preparation
 ### 6.1 Modify Configuration Paths
-Before running, modify the following paths in runDLPFC151507.ipynb:
+Before running, modify the following paths in LowGeneRobust_MVC.ipynb:
 ```
-# Modify the base_path to your actual data directory
+# Modify the base_path to your actual MVC data directory
 base_path = '/home/rlzhang/SpatialRefer/0Mine/GraphST_change2/Data'
 
 # Modify the save_path for output figures
-save_path = "/home/rlzhang/SpatialRefer/0Mine/GraphST_change2/figures/DLPFC/spAttClu_151507.png"
+save_path = "/home/rlzhang/SpatialRefer/0Mine/GraphST_change2/figures/MVC/spAttClu_MVC.png"
 ```
 
 ### 6.2 Device Selection
@@ -195,13 +195,13 @@ conda install -c conda-forge rpy2
 ## 8. Running Commands
 ### 8.1 Run in Jupyter Notebook
 ```
-jupyter notebook runDLPFC151507.ipynb
+jupyter notebook LowGeneRobust_MVC.ipynb
 ```
 
 ### 8.2 Run as Python Script
 ```
-jupyter nbconvert --to python runDLPFC151507.ipynb
-python runDLPFC151507.py
+jupyter nbconvert --to python LowGeneRobust_MVC.ipynb
+python LowGeneRobust_MVC.py
 ```
 
 ## 9. Performance Optimization Suggestions
